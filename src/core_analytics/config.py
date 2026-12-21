@@ -9,7 +9,7 @@ INTERIM_DATA_DIR=DATA_DIR/"02_interim"
 PROCESSED_DATA_DIR=DATA_DIR/"03_processed"
 LOGS_DIR=PROJECT_ROOT/"logs"
 
-logger=setup_logger(name="sponge_elt",log_dir=LOGS_DIR)
+logger=setup_logger(name="sponge_elt")
 def verify_proj_structure()->None:
     require_dir=[RAW_DATA_DIR,INTERIM_DATA_DIR,PROCESSED_DATA_DIR]
     for d in require_dir:

@@ -2,8 +2,7 @@
 import logging
 import time
 from contextlib import contextmanager
-
-logger=logging.getLogger("sponge_elt")
+logger=logging.getLogger(name="sponge_elt")
 @contextmanager
 def timer(step_name:str):
     # define a start time

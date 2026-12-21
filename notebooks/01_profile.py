@@ -1,11 +1,11 @@
 """This module is used to get the overview of the data"""
 from core_analytics.utils.timer import timer
-from core_analytics.config import RAW_DATA_DIR
+from core_analytics.utils.logger import setup_logger
+from core_analytics.config import RAW_DATA_DIR,LOGS_DIR
 import pandas as pd
-import logging
 
 RAW_DATA_FILE=RAW_DATA_DIR/"Holistic Data Set.xlsx"
-logger=logging.getLogger("sponge_elt")
+logger=setup_logger(log_dir=LOGS_DIR,log_file='01_profile.log')
 def load_raw_file()->pd.DataFrame:
 
     if not RAW_DATA_FILE.exists():

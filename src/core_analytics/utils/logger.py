@@ -6,14 +6,12 @@ import logging
 def setup_logger(
     name:str="sponge_elt",
     log_dir:Path|None=None,
+    log_file: str = "pipeline.log",
     level:int=logging.INFO       
 ):
     logger=logging.getLogger(name)
     logger.setLevel(level)
 
-    # avoid to repeat if logger is already configured
-    if logger.handlers:
-        return logger
 
     formatter=logging.Formatter(
         fmt="%(asctime)s | %(levelname)-8s | %(name)-10s | %(message)s",
@@ -29,7 +27,7 @@ def setup_logger(
     # get the infor at log file
     if log_dir is not None:
         log_dir.mkdir(parents=True,exist_ok=True)
-        file_handler=logging.FileHandler(log_dir/"pipeline.log",mode='a',encoding='utf-8')
+        file_handler=logging.FileHandler(log_dir/log_file,mode='a',encoding='utf-8')
         file_handler.setFormatter(formatter)
         file_handler.setLevel(level)
         logger.addHandler(file_handler)
