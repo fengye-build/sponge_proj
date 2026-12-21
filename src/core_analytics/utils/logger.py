@@ -29,7 +29,7 @@ def setup_logger(
     # get the infor at log file
     if log_dir is not None:
         log_dir.mkdir(parents=True,exist_ok=True)
-        file_handler=logging.FileHandler(log_dir/"pipeline.log",encoding='utf-8')
+        file_handler=logging.FileHandler(log_dir/"pipeline.log",mode='a',encoding='utf-8')
         file_handler.setFormatter(formatter)
         file_handler.setLevel(level)
         logger.addHandler(file_handler)
