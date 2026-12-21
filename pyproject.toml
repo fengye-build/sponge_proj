@@ -1,0 +1,48 @@
+# ================= 1. Build System =================
+# Defines the build backend used to package the project (standard boilerplate)
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+# ================= 2. Project Metadata =================
+# Core metadata including project name, version, Python version, and dependencies
+[project]
+name = "analytics_core"
+version = "0.1.0"
+description = "End-to-end DA, AE, Stats, ML, and OR learning toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Core runtime dependencies required for the project to run
+dependencies = [
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+    "duckdb>=1.0.0",        # High-performance local analytical SQL engine
+    "pyarrow>=15.0.0",      # Memory-efficient columnar engine for Pandas/Parquet/DuckDB
+    "pyyaml>=6.0",          # YAML parser for reading config files
+    "jupyter>=1.0.0",       # Interactive notebooks for exploratory analysis
+]
+
+# ================= 3. Optional / Dev Dependencies =================
+# Installed via: pip install -e ".[dev]"
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",        # Unit testing framework
+    "ruff>=0.4.0",          # Fast Python linter and code formatter
+]
+
+# ================= 4. Package Discovery (src-layout) =================
+# Tells setuptools to look for importable packages inside the "src" directory
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ================= 5. Tool Configurations =================
+# Pytest configuration for running tests in the "tests" directory
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+# Ruff linter and formatter rules
+[tool.ruff]
+line-length = 88
+target-version = "py310"

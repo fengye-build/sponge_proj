@@ -1,0 +1,43 @@
+# ================= 1. Python Virtual Environments & Bytecode =================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# ================= 2. Data Files & Local Databases =================
+data/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# ================= 3. Environment Variables & Secrets =================
+.env
+.env.*
+*.pem
+*.key
+secrets.yaml
+secrets.json
+
+# ================= 4. Jupyter Notebooks =================
+.ipynb_checkpoints/
+
+# ================= 5. IDEs, OS Files & Logs =================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
