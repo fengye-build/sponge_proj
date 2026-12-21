@@ -19,7 +19,7 @@ def verify_proj_structure()->None:
 
 
 if __name__=="__main__":
-    verify_proj_structure
+    verify_proj_structure()
     logger.info(f'✅Project root:{PROJECT_ROOT}')
     logger.info(f'✅Raw Data root: {RAW_DATA_DIR}')
     logger.info(f'✅logging root: {LOGS_DIR}')

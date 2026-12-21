@@ -1,0 +1,47 @@
+pipeline: 
+  name: sponge_proj_clean
+  version: 1
+
+source:
+  path: "data/01_raw/Holistic Data Set.xlsx"
+  sheet_name: 0
+  encoding: utf-8
+
+output:
+  interim_path: "data/02_interim/Holistic_clean.xlsx"
+  process_path: "data/03_processed/Holistic_final.xlsx"
+
+# 1. will define as "blank"(here's below will be defined np.nan)
+na_values: [
+  "na", "NA", "N/A", "n/a", "N.A.", "n.a.", "#N/A", "#NA",
+  "null", "NULL", "None", "none", "nan", "NaN", "<NA>",
+  "-", "--", "---", ".", "?", "missing", "unknown", "blank", "tbd"
+]
+
+# 2. make the list for sponges(only consider exist or not; 1/0)
+species_cols: [
+  Tl, Tp, Th, Hb, Rcr, Rce, Sl, Efr, Efl, Rr, Aa, Sa, Dr, Dm, Cb, Em, Ht
+]
+
+# 3. about the water_chemistry and ions(check for 2 side blank & drop messy)
+water_chem_cols: [
+  Temp, pH, Cond, DO, Turb, Cl, Nitrate, Mo, Fe, Ld, NH4,
+  Ph2, Nitrite, Cu, Si, Sulfide, Fluoride, Sulfate, Hg, Ni, Ca, Alkalinity
+]
+
+# 4. regular cols: include(consider blank for 2 sides and drop missing value)
+regular-cols:
+  - Site
+  - Visit
+  - Lat
+  - Long
+  - Date
+  - "# of sponges"
+  - Movement
+
+# 5. range for lat and long(control the accuracy of values)
+geo_bounds:
+  Lat: [24.0,37.0]
+  Long: [-100.0,79.0]
+
+high_missing_threshold: 0.70
