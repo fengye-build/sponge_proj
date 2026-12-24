@@ -8,8 +8,7 @@ source:
   encoding: utf-8
 
 output:
-  interim_path: "data/02_interim/Holistic_clean.xlsx"
-  process_path: "data/03_processed/Holistic_final.xlsx"
+  process_path: "data/02_processed/Holistic_final.xlsx"
 
 # 1. will define as "blank"(here's below will be defined np.nan)
 na_values: [
@@ -42,6 +41,27 @@ regular-cols:
 # 5. range for lat and long(control the accuracy of values)
 geo_bounds:
   Lat: [24.0,37.0]
-  Long: [-100.0,79.0]
+  Long: [-100.0,-79.0]
 
 high_missing_threshold: 0.70
+
+# 6. time format
+time_formats:
+  - "%A, %B %d, %Y"           
+  - "%Y-%m-%dT%H:%M:%S%z"    
+  - "%Y-%m-%dT%H:%M:%SZ"      
+  - "%Y-%m-%d %H:%M:%S"      
+  - "%Y-%m-%d %H:%M:%S.%f"   
+  - "%Y/%m/%d %H:%M:%S"      
+  - "%Y/%m/%d %H:%M"          
+  - "%Y-%m-%d"                
+  - "%Y/%m/%d"                
+  - "%m/%d/%Y %H:%M:%S"       
+  - "%d/%m/%Y %H:%M:%S"      
+  - "%B %d, %Y"
+
+# 7. month typos found in the raw data
+date_typos:
+  Febuary: February
+  Feburary: February
+  Ocober: October
