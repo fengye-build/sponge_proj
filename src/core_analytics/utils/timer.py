@@ -12,4 +12,3 @@ def timer(step_name:str):
     finally:
         elapsed=time.perf_counter()-start
         print(f'{step_name} took {elapsed:.2f} seconds')
-

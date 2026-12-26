@@ -160,8 +160,18 @@ def clean_data(raw_df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         .pipe(clean_date, formats=cfg["time_formats"], typos=cfg["date_typos"])
         .pipe(handle_regular_missing, cols=regular, drop=cfg.get("drop_missing_rows", False))
         .pipe(warn_high_missing, threshold=cfg["high_missing_threshold"])
+        .rename(columns={"# of sponges": "number_of_sponges"})   
+        .pipe(add_level_columns, levels=cfg["levels"])           
     )
-
+# according to the definition of range; increase some columns
+def add_level_columns(df: pd.DataFrame, levels: dict) -> pd.DataFrame:
+    """Add category columns (ph_level, cond_level ...) from yaml edges; NA stays NA"""
+    for name, rule in levels.items():
+        bins = [-np.inf, *rule["edges"], np.inf]
+        values = pd.cut(df[rule["source"]], bins=bins, labels=rule["labels"], right=False)
+        position = df.columns.get_loc(rule["source"]) + 1
+        df.insert(position, name, values)
+    return df
 
 def main() -> None:
     verify_proj_structure()

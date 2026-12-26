@@ -65,3 +65,11 @@ date_typos:
   Febuary: February
   Feburary: February
   Ocober: October
+
+# 8. define some ranges for the water_chemistry columns
+levels:
+  ph_level:   {source: ph,      edges: [6.5, 7.0, 7.01, 7.49], labels: [Acidic, Slightly Acidic, Neutral, Slightly Basic, High Basic]}
+  cond_level: {source: cond,    edges: [600, 1500],    labels: [Lower Fresh, Slightly Brackish, Brackish Water]}
+  do_level:   {source: do,      edges: [5, 8, 10],     labels: [Low, Med, High, Above]}
+  level:      {source: nitrate, edges: [0.25, 1.0],    labels: [Low, Median, High]}
+  ca_level:   {source: ca,      edges: [61, 121, 181], labels: [Soft, Moderately hard, Hard, Very Hard]}
