@@ -21,6 +21,8 @@ dependencies = [
     "pyarrow>=15.0.0",      # Memory-efficient columnar engine for Pandas/Parquet/DuckDB
     "pyyaml>=6.0",          # YAML parser for reading config files
     "jupyter>=1.0.0",       # Interactive notebooks for exploratory analysis
+    "openpyxl>=3.1.0",      # Read and write .xlsx files
+    "matplotlib>=3.8.0",    # Local plotting scripts
 ]
 
 # ================= 3. Optional / Dev Dependencies =================
