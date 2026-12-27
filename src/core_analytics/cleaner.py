@@ -42,7 +42,7 @@ def clean_column_names(df: pd.DataFrame) -> pd.DataFrame:
 
 def clean_blanks(df: pd.DataFrame, na_values: list) -> pd.DataFrame:
     df = df.replace(r"^\s+|\s+$", "", regex=True)
-    return df.replace([*na_values, ""], np.nan)
+    return df.mask(df.isin([*na_values, ""]))
 
 
 def drop_empty_and_duplicate_columns(df: pd.DataFrame) -> pd.DataFrame:

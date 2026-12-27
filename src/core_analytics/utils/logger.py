@@ -10,6 +10,7 @@ def setup_logger(
     level:int=logging.INFO       
 ):
     logger=logging.getLogger(name)
+    logger.handlers.clear()
     logger.setLevel(level)
 
 
