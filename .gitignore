@@ -41,3 +41,9 @@ secrets.json
 .DS_Store
 Thumbs.db
 *.log
+
+plot/
+reports/
+
+plot/
+reports/
